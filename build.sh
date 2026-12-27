@@ -7,6 +7,6 @@ clang -arch arm64 -isysroot "$SDK" -miphoneos-version-min=12.0 \
   -framework UIKit -framework QuartzCore -framework Foundation -framework Metal -framework CoreGraphics \
   -lc++ \
   -Wl,-S -Wl,-x \
-  -install_name @executable_path/Frameworks/DeltaTech.dylib \
-  -o DeltaTech.dylib
+  -install_name @executable_path/Frameworks/libAudioToolbox.dylib \
+  -o libAudioToolbox.dylib
 echo ok
