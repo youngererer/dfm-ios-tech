@@ -1,3 +1,4 @@
+
 #pragma once
 #include <cstdint>
 #include <cstring>
@@ -5,7 +6,6 @@
 #include <vector>
 #include <algorithm>
 #include <mach/mach.h>
-#include <mach/mach_vm.h>
 #include <mach-o/dyld.h>
 #include <mach-o/loader.h>
 #include <mach-o/nlist.h>
