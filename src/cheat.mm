@@ -88,8 +88,8 @@ static bool compTranslation(uintptr_t comp, FVector& out) {
     static const int cands[] = {0x1B0, 0x1A0, 0x1C0, 0x190, 0x1D0, 0x170, 0x1E0};
     for (int cw : cands) {
         float q[4] = {0,0,0,0}, t[3] = {0,0,0};
-        if (!vmRead(comp + (uintptr_t)cw, q, sizeof(q))) continue;
-        if (!vmRead(comp + (uintptr_t)cw + 16, t, sizeof(t))) continue;
+        if (!vmReadBytes(comp + (uintptr_t)cw, q, sizeof(q))) continue;
+        if (!vmReadBytes(comp + (uintptr_t)cw + 16, t, sizeof(t))) continue;
         float n = q[0]*q[0] + q[1]*q[1] + q[2]*q[2] + q[3]*q[3];
         if (!(n > 0.5f && n < 1.5f)) continue;
         if (!std::isfinite(t[0]) || !std::isfinite(t[1]) || !std::isfinite(t[2])) continue;
