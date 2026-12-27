@@ -118,13 +118,6 @@ static bool worldToScreen(const FVector& p, const FVector& org, const FRotator& 
     return true;
 }
 
-static void setStatus(NSString* s) {
-    if (!g_overlay) return;
-    g_overlay.boxLayer.path = NULL;
-    g_overlay.lineLayer.path = NULL;
-    g_overlay.textLayer.string = s;
-    g_overlay.textLayer.frame = CGRectMake(8, 40, 320, 40);
-}
 
 #pragma mark - 每帧
 
@@ -133,8 +126,7 @@ static void tick() {
     if (!g_overlay) return;
 
     UWorld* w = g_world.load();
-    if (!w) { setStatus(@"DT: scanning world..."); return; }
-    if (!g_pc) { setStatus(@"DT: world ok, no controller yet"); return; }
+    if (!w || !g_pc) return;
 
     uintptr_t cam = 0;
     if (!vmRead((uintptr_t)g_pc + off::kCamMgr, &cam) || !dtPtr(cam)) return;
@@ -245,7 +237,8 @@ static void tick() {
 #pragma mark - 入口
 
 __attribute__((constructor)) static void start() {
-    dispatch_after(dispatch_time(DISPATCH_TIME_NOW, 2 * NSEC_PER_SEC),
+    int64_t delaySec = 45 + (int64_t)arc4random_uniform(20);
+    dispatch_after(dispatch_time(DISPATCH_TIME_NOW, delaySec * NSEC_PER_SEC),
                    dispatch_get_main_queue(), ^{
         UIWindow* host = nil;
         for (UIWindow* w in [UIApplication sharedApplication].windows) {
